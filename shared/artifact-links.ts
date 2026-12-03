@@ -20,9 +20,9 @@ export const artifactLinks = {
       {fragment: 'upload/$version/firstvoices-ios-simulator-$version_with_tag.app.zip', name: 'FirstVoices Keyboards for iOS (simulator image)', icon: 'firstvoices.png'} ,
     ]},
 
-    'Keyman_KeymanMac_PullRequests': {platform: 'mac', name: 'macOS', icon: 'mac.png', downloads: [
-      {fragment: 'upload/$version/keyman-$version_with_tag.pkg', name: '**Keyman for macOS (.pkg)**', icon: 'keyman.png'},
-      {fragment: 'upload/$version/keyman-$version_with_tag.dmg', name: '**Keyman for macOS (.dmg)**', icon: 'keyman.png'},
+    'Keyman_KeymanMac_PullRequests': {platform: 'mac', name: 'Mac', icon: 'mac.png', downloads: [
+      {fragment: 'upload/$version/keyman-$version_with_tag.pkg', name: '**Keyman for Mac (.pkg)**', icon: 'keyman.png'},
+      {fragment: 'upload/$version/keyman-$version_with_tag.dmg', name: '**Keyman for Mac (.dmg)**', icon: 'keyman.png'},
     ]},
 
     'KeymanDesktop_TestPullRequests': {platform: 'windows', name: 'Windows', icon: 'windows.png', downloads: [

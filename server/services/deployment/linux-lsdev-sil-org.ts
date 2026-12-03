@@ -29,14 +29,14 @@ Version: 15.0.100-1+focal1
 import httpget from "../../util/httpget.js";
 import DataService from "../data-service.js";
 
-// http://linux.lsdev.sil.org/ubuntu/dists/noble<llsoTier>/main/binary-amd64/Packages
+// https://linux.lsdev.sil.org/ubuntu/dists/noble<llsoTier>/main/binary-amd64/Packages
 const HOST ='linux.lsdev.sil.org';
 const PATH_PREFIX='/ubuntu/dists/noble';
 const PATH_SUFFIX='/main/binary-amd64/Packages';
 
 const service = {
    get: function(llsoTier: string) {
-    return httpget(HOST, PATH_PREFIX+llsoTier+PATH_SUFFIX, null, false, true).then((data) => {
+    return httpget(HOST, PATH_PREFIX+llsoTier+PATH_SUFFIX, null, false, false).then((data) => {
       const results = data.data.match(/^Package: keyman\s*\n(Source:\s*keyman[^\n]*\n)?Version: (\d+\.\d+\.\d+)-\d+/m);
       if(results) {
         return { version: results[2] };

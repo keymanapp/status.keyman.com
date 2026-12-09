@@ -68,19 +68,21 @@ const GitHubMaxCostPerRefresh = 71;
 // the cost of status-organization from 100 to 32
 const GitHubRefreshRate = 5000; // Math.round(60 /*minutes*/ / (60/GitHubMaxCostPerRefresh) /* requests/hour */ * 60 /*sec*/ * 1000 /* msec */);
 
-Sentry.init({
-  dsn: "https://4ed13a2db1294bb695765ebe2f98171d@o1005580.ingest.sentry.io/5983526",
-  environment: environment,
-  integrations: [
-    // enable HTTP calls tracing
-    Sentry.httpIntegration(),
-    Sentry.captureConsoleIntegration({levels:['warn','error','debug','assert']}),
-  ],
+if(process.env['SENTRY_DSN_STATUS_KEYMAN_COM']) {
+  Sentry.init({
+    dsn: process.env['SENTRY_DSN_STATUS_KEYMAN_COM'],
+    environment: environment,
+    integrations: [
+      // enable HTTP calls tracing
+      Sentry.httpIntegration(),
+      Sentry.captureConsoleIntegration({levels:['warn','error','debug','assert']}),
+    ],
 
-  // We recommend adjusting this value in production, or using tracesSampler
-  // for finer control
-  tracesSampleRate: 0.2,
-});
+    // We recommend adjusting this value in production, or using tracesSampler
+    // for finer control
+    tracesSampleRate: 0.2,
+  });
+}
 
 
 // RequestHandler creates a separate execution context using domains, so that every

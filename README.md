@@ -29,6 +29,16 @@ environment variables. These should be added in script `server/localenv.sh`.
 export KEYMANSTATUS_TEAMCITY_TOKEN=[your personal auth token here]
 export KEYMANSTATUS_GITHUB_TOKEN=[your personal auth token here]
 export KEYMANSTATUS_SENTRY_TOKEN=[your personal auth token here]
+
+# Optional
+export KEYMANSTATUS_SLACK_USER_TOKEN=[slack user token]
+export KEYMANSTATUS_SLACK_BOT_TOKEN=[slack bot token]
+export KEYMANSTATUS_DISCOURSE_API_KEY=[community.software.sil.org api key]
+export KEYMANSTATUS_DISCOURSE_API_USERNAME=[community.software.sil.org username]
+
+# Optional - only if you need to capture errors locally
+export SENTRY_DSN_STATUS_KEYMAN_COM=[Keyman Sentry DSN for status.keyman.com]
+
 # export KEYMANSTATUS_GITHUB_WEBHOOK_SECRET=[github webhook secret here] # optional unless testing the github webhook
 ```
 

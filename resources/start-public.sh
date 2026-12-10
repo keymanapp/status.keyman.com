@@ -1,4 +1,5 @@
 #!/bin/sh
+# This is run in Docker only, not in k8s
 
 set -eu
 
@@ -15,6 +16,14 @@ fi
 # Configuration
 
 echo "Initializing debug frontend"
+
+if [ -f ./server/localenv.sh ]; then
+  # For SENTRY_DSN_STATUS_KEYMAN_COM
+  . ./server/localenv.sh
+fi
+
+# shellcheck disable=SC1091 # running from parent folder
+. ./resources/init-sentry.inc.sh
 
 cd public
 npm install

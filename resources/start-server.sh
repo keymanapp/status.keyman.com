@@ -1,4 +1,5 @@
 #!/bin/sh
+# This is run in Docker only, not in k8s
 
 set -eu
 
@@ -13,10 +14,18 @@ fi
 
 rm -f _control/ready
 
+if [ -f ./server/localenv.sh ]; then
+  . ./server/localenv.sh
+fi
+
 if [ "$BUILDER_CONFIGURATION" = release ]; then
   # For a release build, we need to build public/ because it is served from the
   # same container
   echo "- Building public for release"
+
+  # shellcheck disable=SC1091 # running from parent folder
+  . ./resources/init-sentry.inc.sh
+
   cd public
   npm ci
   ./node_modules/.bin/ng build --configuration production
@@ -38,10 +47,6 @@ else
 fi
 
 echo "Starting server with $BUILDER_CONFIGURATION configuration"
-
-if [ -f ./server/localenv.sh ]; then
-  . ./server/localenv.sh
-fi
 
 touch _control/ready
 
